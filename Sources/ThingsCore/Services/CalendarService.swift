@@ -18,20 +18,14 @@ public final class CalendarService {
 
     public func refreshAuthorizationStatus() {
         let status = EKEventStore.authorizationStatus(for: .event)
-        hasAccess = (status == .fullAccess || status == .authorized)
+        hasAccess = (status == .fullAccess)
     }
 
     public func requestAccess() async -> Bool {
         do {
-            if #available(macOS 14.0, *) {
-                let granted = try await eventStore.requestFullAccessToEvents()
-                hasAccess = granted
-                return granted
-            } else {
-                let granted = try await eventStore.requestAccess(to: .event)
-                hasAccess = granted
-                return granted
-            }
+            let granted = try await eventStore.requestFullAccessToEvents()
+            hasAccess = granted
+            return granted
         } catch {
             hasAccess = false
             return false

@@ -12,6 +12,7 @@ final class ThingsCoreTests: XCTestCase {
         fixedCalendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
     }
 
+    @MainActor
     private func makeTempStore(loadSample: Bool = false, referenceDate: Date? = nil) -> (ThingsStore, URL) {
         let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("ThingsAlikeTests-\(UUID().uuidString)")
         let fileURL = tempDir.appendingPathComponent("database.json")

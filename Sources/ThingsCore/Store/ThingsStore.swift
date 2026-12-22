@@ -97,13 +97,13 @@ public final class ThingsStore {
 
     public init(
         persistence: PersistenceService = PersistenceService(),
-        calendarService: CalendarService = CalendarService(),
+        calendarService: CalendarService? = nil,
         reminderService: ReminderService = ReminderService(),
         referenceDateProvider: @escaping () -> Date = { Date() },
         loadSampleIfEmpty: Bool = true
     ) {
         self.persistence = persistence
-        self.calendarService = calendarService
+        self.calendarService = calendarService ?? CalendarService()
         self.reminderService = reminderService
         self.referenceDateProvider = referenceDateProvider
 
